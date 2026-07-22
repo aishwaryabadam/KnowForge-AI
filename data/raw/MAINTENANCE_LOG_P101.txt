@@ -1,0 +1,18 @@
+EQUIPMENT MAINTENANCE OVERHAUL REPORT
+Doc Ref: LOG-MAINT-2026-089 | Plant Section: Utilities & Transfer
+Equipment Tag: Pump P-101 (Centrifugal Water Transfer Pump)
+Date of Maintenance: 12-Jan-2026 | Lead Engineer: Priya Sharma
+
+EXECUTIVE SUMMARY:
+Major 4-year scheduled overhaul completed for Centrifugal Pump P-101. Unit shut down following observed vibration spike (4.8 mm/s RMS).
+
+WORK PERFORMED:
+1. Mechanical Seal Replacement: Removed worn cartridge seal and installed new Burgmann M7N mechanical seal.
+2. Impeller Inspection: Dynamic balancing performed on stainless steel impeller. Minor cavitation pitting dressed.
+3. Bearing Assembly: Replaced drive-end and non-drive-end SKF 6314 deep groove ball bearings. Lubricated with Mobilith SHC 220 grease.
+4. Alignment & Coupling: Laser shaft alignment performed with driver motor. Angular misalignment corrected to 0.03 mm.
+5. Post-Maintenance Run Test: Vibration levels measured at 1.2 mm/s RMS (compliant with ISO 10816 Class II limits). Discharge pressure stable at 14.5 bar.
+
+Technicians: Amit Patel, Suresh Verma
+Sign-off: Lead Engineer Priya Sharma
+Associated Equipment: Pump P-101, Valve V-303

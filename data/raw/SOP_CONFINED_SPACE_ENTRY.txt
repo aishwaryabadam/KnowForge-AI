@@ -1,0 +1,18 @@
+STANDARD OPERATING PROCEDURE: CONFINED SPACE ENTRY
+Doc Ref: SOP-SAF-042 | Revision: 4.1 | Date: 10-Jan-2026
+Applies to: Vessel V-401, Storage Tanks, Pump P-101 Sump, Heat Exchanger E-104 Shells
+
+1. PURPOSE & SCOPE
+This procedure specifies safety controls for personnel entering confined spaces across plant facilities. High risk equipment includes Vessel V-401 and Heat Exchanger E-104 shell interiors.
+
+2. MANDATORY CONTROLS & PERMITS
+2.1 Confined Space Entry Permit (Form SAF-01) must be authorized by Safety Lead Rajesh Kumar prior to entry. Maximum permit duration is 8 hours.
+2.2 Atmospheric Gas Testing: Must test Oxygen levels (19.5% to 23.5%), Flammable Vapors (< 5% LEL), and H2S (< 10 ppm). Testing must be conducted before entry and repeated every 2 hours.
+2.3 Isolation & LOTO: Positive physical isolation via blind flange installation is required for all inlet lines connected to Pump P-101 and Compressor C-202.
+
+3. STANDBY DUTIES & EMERGENCY
+3.1 A dedicated Standby Attendant (e.g., Tech Suresh Verma) must remain outside the access manhole continuously.
+3.2 Continuous forced air mechanical ventilation (minimum 20 air changes/hr) must be active during human occupancy.
+
+Approved by: Safety Manager Rajesh Kumar
+Equipment References: Vessel V-401, Pump P-101, Compressor C-202, Heat Exchanger E-104

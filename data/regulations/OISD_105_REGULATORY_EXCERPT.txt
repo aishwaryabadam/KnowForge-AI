@@ -1,0 +1,14 @@
+OISD STANDARD 105 & FACTORIES ACT SAFETY COMPLIANCE AUDIT PROVISIONS
+Document ID: REG-OISD-105-2026 | Regulatory Source: Oil Industry Safety Directorate (India) & Factories Act 1948
+
+SECTION 1: CONFINED SPACE & VESSEL ENTRY MANDATES
+1.1 Permit Validity & Renewal: No worker shall enter any confined space (including Vessel V-401 or Heat Exchanger E-104 interior) without a valid Confined Space Entry Permit (Form SAF-01). Maximum permit duration shall not exceed 8 hours.
+1.2 Mandatory Gas Testing Frequency: Gas testing for Oxygen (19.5% - 23.5%), Flammable Gas (< 5% LEL), and Toxic H2S (< 10 ppm) MUST be conducted immediately prior to entry and re-tested at intervals NOT EXCEEDING 2 HOURS. Failure to log gas tests every 2 hours constitutes a CRITICAL SAFETY NON-CONFORMANCE.
+1.3 Standby Attendant Sign-Off: A dedicated trained standby attendant must be posted at the entrance continuously and log entry/exit timestamps for every person entering Vessel V-401.
+
+SECTION 2: ROTATING EQUIPMENT & MECHANICAL SEAL INTEGRITY
+2.1 Mechanical Seal Maintenance Logging: All hydrocarbon pumps (e.g. Pump P-101) operating above 10 bar design pressure must have complete overhaul logs archiving seal replacement details (e.g. Burgmann M7N), alignment readings, and gas testing isolation verification.
+2.2 Oil Contamination Limits: Rotating gas compressors (e.g. Compressor C-202) must undergo quarterly oil spectrographic analysis. Copper particulate concentration exceeding 30 ppm requires immediate non-conformance logging (NC) and mandatory oil flush within 14 days.
+
+SECTION 3: EMERGENCY SHUTDOWN VALVES (ESD)
+3.1 ESD Stroke Testing: Emergency shutdown valves (e.g. Valve V-303) must be full-stroke tested quarterly. Response time exceeding 3.0 seconds requires immediate valve actuator refurbishment and re-testing within 48 hours.

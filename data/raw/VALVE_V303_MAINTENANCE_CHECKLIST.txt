@@ -1,0 +1,15 @@
+EMERGENCY SHUTDOWN VALVE (ESD) TEST REPORT
+Doc Ref: ESD-TEST-2026-04 | Unit: Feed Gas Line
+Equipment Tag: Valve V-303 (12-inch Ball ESD Valve)
+Test Date: 05-Feb-2026 | Control Systems Engineer: Ananya Das
+
+TEST METHODOLOGY & RESULTS:
+1. Full-Stroke Closure Time Test: Initiated ESD signal from DCS console. Valve V-303 closed from 100% open to 0% in 2.1 seconds (Acceptance Criteria: < 3.0 seconds).
+2. Seat Leakage Hydrostatic Test: Pressurized upstream line to 40 bar with Nitrogen. Zero bubble leakage recorded over 15-minute hold period (ANSI Class VI compliant).
+3. Solenoid Actuator SOV-303: Coil resistance verified at 145 Ohms. Quick exhaust valve function verified normal.
+4. Limit Switch Calibration: Position feedback Open/Closed signals validated at DCS graphics screen.
+
+Interlocks Tested: Solenoid trip interlocked with High-High Pressure Switch on Compressor C-202 and Pump P-101 emergency shutdown loop.
+
+Tested by: Ananya Das
+Equipment References: Valve V-303, Compressor C-202, Pump P-101

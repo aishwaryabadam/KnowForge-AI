@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 550px;
+                 background-color: #0E1117;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#1E88E5", "font": {"color": "white"}, "id": "DAILY_PLANT_MAINTENANCE.csv", "label": "DAILY_PLANT_MAINTENANCE.csv", "node_type": "Document", "shape": "dot", "size": 25, "title": "Document: DAILY_PLANT_MAINTENANCE.csv"}, {"color": "#FF6F00", "font": {"color": "white"}, "id": "Vessel V-401", "label": "Vessel V-401", "node_type": "Equipment", "shape": "dot", "size": 30, "title": "Equipment Tag: Vessel V-401"}, {"color": "#FF6F00", "font": {"color": "white"}, "id": "Pump P-101", "label": "Pump P-101", "node_type": "Equipment", "shape": "dot", "size": 30, "title": "Equipment Tag: Pump P-101"}, {"color": "#FF6F00", "font": {"color": "white"}, "id": "Compressor C-202", "label": "Compressor C-202", "node_type": "Equipment", "shape": "dot", "size": 30, "title": "Equipment Tag: Compressor C-202"}, {"color": "#FF6F00", "font": {"color": "white"}, "id": "SOV-303", "label": "SOV-303", "node_type": "Equipment", "shape": "dot", "size": 30, "title": "Equipment Tag: SOV-303"}, {"color": "#FF6F00", "font": {"color": "white"}, "id": "Valve V-303", "label": "Valve V-303", "node_type": "Equipment", "shape": "dot", "size": 30, "title": "Equipment Tag: Valve V-303"}, {"color": "#FF6F00", "font": {"color": "white"}, "id": "Heat Exchanger E-104", "label": "Heat Exchanger E-104", "node_type": "Equipment", "shape": "dot", "size": 30, "title": "Equipment Tag: Heat Exchanger E-104"}, {"color": "#43A047", "font": {"color": "white"}, "id": "R. Sharma", "label": "R. Sharma", "node_type": "Personnel", "shape": "dot", "size": 20, "title": "Staff: R. Sharma"}, {"color": "#43A047", "font": {"color": "white"}, "id": "Ananya Das", "label": "Ananya Das", "node_type": "Personnel", "shape": "dot", "size": 20, "title": "Staff: Ananya Das"}, {"color": "#43A047", "font": {"color": "white"}, "id": "Vikram Singh", "label": "Vikram Singh", "node_type": "Personnel", "shape": "dot", "size": 20, "title": "Staff: Vikram Singh"}, {"color": "#43A047", "font": {"color": "white"}, "id": "Amit Patel", "label": "Amit Patel", "node_type": "Personnel", "shape": "dot", "size": 20, "title": "Staff: Amit Patel"}, {"color": "#43A047", "font": {"color": "white"}, "id": "Suresh Verma", "label": "Suresh Verma", "node_type": "Personnel", "shape": "dot", "size": 20, "title": "Staff: Suresh Verma"}, {"color": "#43A047", "font": {"color": "white"}, "id": "Rajesh Kumar", "label": "Rajesh Kumar", "node_type": "Personnel", "shape": "dot", "size": 20, "title": "Staff: Rajesh Kumar"}, {"color": "#43A047", "font": {"color": "white"}, "id": "Priya Sharma", "label": "Priya Sharma", "node_type": "Personnel", "shape": "dot", "size": 20, "title": "Staff: Priya Sharma"}, {"color": "#8E24AA", "font": {"color": "white"}, "id": "Form SAF-01", "label": "Form SAF-01", "node_type": "Regulation/Standard", "shape": "dot", "size": 22, "title": "Standard: Form SAF-01"}, {"color": "#00ACC1", "font": {"color": "white"}, "id": "Burgmann M7N", "label": "Burgmann M7N", "node_type": "SubComponent", "shape": "dot", "size": 18, "title": "Part: Burgmann M7N"}, {"color": "#00ACC1", "font": {"color": "white"}, "id": "Solenoid SOV-303", "label": "Solenoid SOV-303", "node_type": "SubComponent", "shape": "dot", "size": 18, "title": "Part: Solenoid SOV-303"}, {"color": "#00ACC1", "font": {"color": "white"}, "id": "ISO VG 68", "label": "ISO VG 68", "node_type": "SubComponent", "shape": "dot", "size": 18, "title": "Part: ISO VG 68"}, {"color": "#1E88E5", "font": {"color": "white"}, "id": "SOP_CONFINED_SPACE_ENTRY.pdf", "label": "SOP_CONFINED_SPACE_ENTRY.pdf", "node_type": "Document", "shape": "dot", "size": 25, "title": "Document: SOP_CONFINED_SPACE_ENTRY.pdf"}, {"color": "#1E88E5", "font": {"color": "white"}, "id": "OISD_105_REGULATORY_EXCERPT.txt", "label": "OISD_105_REGULATORY_EXCERPT.txt", "node_type": "Document", "shape": "dot", "size": 25, "title": "Document: OISD_105_REGULATORY_EXCERPT.txt"}, {"color": "#1E88E5", "font": {"color": "white"}, "id": "HEAT_EXCHANGER_E104_LOG.pdf", "label": "HEAT_EXCHANGER_E104_LOG.pdf", "node_type": "Document", "shape": "dot", "size": 25, "title": "Document: HEAT_EXCHANGER_E104_LOG.pdf"}, {"color": "#1E88E5", "font": {"color": "white"}, "id": "MAINTENANCE_LOG_P101.pdf", "label": "MAINTENANCE_LOG_P101.pdf", "node_type": "Document", "shape": "dot", "size": 25, "title": "Document: MAINTENANCE_LOG_P101.pdf"}, {"color": "#1E88E5", "font": {"color": "white"}, "id": "SAMPLE_PID_DIAGRAM.png", "label": "SAMPLE_PID_DIAGRAM.png", "node_type": "Document", "shape": "dot", "size": 25, "title": "Document: SAMPLE_PID_DIAGRAM.png"}, {"color": "#1E88E5", "font": {"color": "white"}, "id": "SCANNED_FIELD_INSPECTION_P101.png", "label": "SCANNED_FIELD_INSPECTION_P101.png", "node_type": "Document", "shape": "dot", "size": 25, "title": "Document: SCANNED_FIELD_INSPECTION_P101.png"}, {"color": "#1E88E5", "font": {"color": "white"}, "id": "VALVE_V303_MAINTENANCE_CHECKLIST.pdf", "label": "VALVE_V303_MAINTENANCE_CHECKLIST.pdf", "node_type": "Document", "shape": "dot", "size": 25, "title": "Document: VALVE_V303_MAINTENANCE_CHECKLIST.pdf"}, {"color": "#1E88E5", "font": {"color": "white"}, "id": "INSPECTION_REPORT_C202.pdf", "label": "INSPECTION_REPORT_C202.pdf", "node_type": "Document", "shape": "dot", "size": 25, "title": "Document: INSPECTION_REPORT_C202.pdf"}, {"color": "#8E24AA", "font": {"color": "white"}, "id": "ASME Sec VIII", "label": "ASME Sec VIII", "node_type": "Regulation/Standard", "shape": "dot", "size": 22, "title": "Standard: ASME Sec VIII"}, {"color": "#8E24AA", "font": {"color": "white"}, "id": "HEX-LOG-2026-302", "label": "HEX-LOG-2026-302", "node_type": "Regulation/Standard", "shape": "dot", "size": 22, "title": "Standard: HEX-LOG-2026-302"}, {"color": "#00ACC1", "font": {"color": "white"}, "id": "Titanium Tubes", "label": "Titanium Tubes", "node_type": "SubComponent", "shape": "dot", "size": 18, "title": "Part: Titanium Tubes"}, {"color": "#8E24AA", "font": {"color": "white"}, "id": "NDT-REP-2026-114", "label": "NDT-REP-2026-114", "node_type": "Regulation/Standard", "shape": "dot", "size": 22, "title": "Standard: NDT-REP-2026-114"}, {"color": "#00ACC1", "font": {"color": "white"}, "id": "Crankcase", "label": "Crankcase", "node_type": "SubComponent", "shape": "dot", "size": 18, "title": "Part: Crankcase"}, {"color": "#8E24AA", "font": {"color": "white"}, "id": "ISO 10816", "label": "ISO 10816", "node_type": "Regulation/Standard", "shape": "dot", "size": 22, "title": "Standard: ISO 10816"}, {"color": "#8E24AA", "font": {"color": "white"}, "id": "LOG-MAINT-2026-089", "label": "LOG-MAINT-2026-089", "node_type": "Regulation/Standard", "shape": "dot", "size": 22, "title": "Standard: LOG-MAINT-2026-089"}, {"color": "#00ACC1", "font": {"color": "white"}, "id": "SKF 6314", "label": "SKF 6314", "node_type": "SubComponent", "shape": "dot", "size": 18, "title": "Part: SKF 6314"}, {"color": "#00ACC1", "font": {"color": "white"}, "id": "Impeller", "label": "Impeller", "node_type": "SubComponent", "shape": "dot", "size": 18, "title": "Part: Impeller"}, {"color": "#8E24AA", "font": {"color": "white"}, "id": "SOP-SAF-042", "label": "SOP-SAF-042", "node_type": "Regulation/Standard", "shape": "dot", "size": 22, "title": "Standard: SOP-SAF-042"}, {"color": "#8E24AA", "font": {"color": "white"}, "id": "ESD-TEST-2026-04", "label": "ESD-TEST-2026-04", "node_type": "Regulation/Standard", "shape": "dot", "size": 22, "title": "Standard: ESD-TEST-2026-04"}, {"color": "#43A047", "font": {"color": "white"}, "id": "Operational Staff", "label": "Operational Staff", "node_type": "Personnel", "shape": "dot", "size": 20, "title": "Staff: Operational Staff"}, {"color": "#8E24AA", "font": {"color": "white"}, "id": "REG-OISD-105-2026", "label": "REG-OISD-105-2026", "node_type": "Regulation/Standard", "shape": "dot", "size": 22, "title": "Standard: REG-OISD-105-2026"}]);
+                  edges = new vis.DataSet([{"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "MENTIONS_EQUIPMENT", "to": "Vessel V-401", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "MENTIONS_EQUIPMENT", "to": "Pump P-101", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "MENTIONS_EQUIPMENT", "to": "Compressor C-202", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "MENTIONS_EQUIPMENT", "to": "SOV-303", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "MENTIONS_EQUIPMENT", "to": "Valve V-303", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "MENTIONS_EQUIPMENT", "to": "Heat Exchanger E-104", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "AUTHOR_OR_INSPECTOR", "to": "R. Sharma", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "AUTHOR_OR_INSPECTOR", "to": "Ananya Das", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "AUTHOR_OR_INSPECTOR", "to": "Vikram Singh", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "AUTHOR_OR_INSPECTOR", "to": "Amit Patel", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "AUTHOR_OR_INSPECTOR", "to": "Suresh Verma", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "AUTHOR_OR_INSPECTOR", "to": "Rajesh Kumar", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "AUTHOR_OR_INSPECTOR", "to": "Priya Sharma", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "REFERENCES_STANDARD", "to": "Form SAF-01", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "CONTAINS_PART", "to": "Burgmann M7N", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "CONTAINS_PART", "to": "Solenoid SOV-303", "width": 1}, {"from": "DAILY_PLANT_MAINTENANCE.csv", "relation": "CONTAINS_PART", "to": "ISO VG 68", "width": 1}, {"from": "Vessel V-401", "relation": "MENTIONS_EQUIPMENT", "to": "SOP_CONFINED_SPACE_ENTRY.pdf", "width": 1}, {"from": "Vessel V-401", "relation": "MENTIONS_EQUIPMENT", "to": "OISD_105_REGULATORY_EXCERPT.txt", "width": 1}, {"from": "Vessel V-401", "relation": "CONFINED_SPACE_SOP", "to": "Heat Exchanger E-104", "width": 1}, {"from": "Pump P-101", "relation": "MENTIONS_EQUIPMENT", "to": "HEAT_EXCHANGER_E104_LOG.pdf", "width": 1}, {"from": "Pump P-101", "relation": "MENTIONS_EQUIPMENT", "to": "MAINTENANCE_LOG_P101.pdf", "width": 1}, {"from": "Pump P-101", "relation": "MENTIONS_EQUIPMENT", "to": "SAMPLE_PID_DIAGRAM.png", "width": 1}, {"from": "Pump P-101", "relation": "MENTIONS_EQUIPMENT", "to": "SCANNED_FIELD_INSPECTION_P101.png", "width": 1}, {"from": "Pump P-101", "relation": "MENTIONS_EQUIPMENT", "to": "SOP_CONFINED_SPACE_ENTRY.pdf", "width": 1}, {"from": "Pump P-101", "relation": "MENTIONS_EQUIPMENT", "to": "VALVE_V303_MAINTENANCE_CHECKLIST.pdf", "width": 1}, {"from": "Pump P-101", "relation": "MENTIONS_EQUIPMENT", "to": "OISD_105_REGULATORY_EXCERPT.txt", "width": 1}, {"from": "Pump P-101", "relation": "INTERLOCKED_LOOP", "to": "Compressor C-202", "width": 1}, {"from": "Pump P-101", "relation": "FEED_LINE", "to": "Valve V-303", "width": 1}, {"from": "Compressor C-202", "relation": "MENTIONS_EQUIPMENT", "to": "INSPECTION_REPORT_C202.pdf", "width": 1}, {"from": "Compressor C-202", "relation": "MENTIONS_EQUIPMENT", "to": "SOP_CONFINED_SPACE_ENTRY.pdf", "width": 1}, {"from": "Compressor C-202", "relation": "MENTIONS_EQUIPMENT", "to": "VALVE_V303_MAINTENANCE_CHECKLIST.pdf", "width": 1}, {"from": "Compressor C-202", "relation": "MENTIONS_EQUIPMENT", "to": "OISD_105_REGULATORY_EXCERPT.txt", "width": 1}, {"from": "Compressor C-202", "relation": "INTERCOOLER_BYPASS", "to": "Heat Exchanger E-104", "width": 1}, {"from": "SOV-303", "relation": "MENTIONS_EQUIPMENT", "to": "VALVE_V303_MAINTENANCE_CHECKLIST.pdf", "width": 1}, {"from": "Valve V-303", "relation": "MENTIONS_EQUIPMENT", "to": "HEAT_EXCHANGER_E104_LOG.pdf", "width": 1}, {"from": "Valve V-303", "relation": "MENTIONS_EQUIPMENT", "to": "INSPECTION_REPORT_C202.pdf", "width": 1}, {"from": "Valve V-303", "relation": "MENTIONS_EQUIPMENT", "to": "MAINTENANCE_LOG_P101.pdf", "width": 1}, {"from": "Valve V-303", "relation": "MENTIONS_EQUIPMENT", "to": "VALVE_V303_MAINTENANCE_CHECKLIST.pdf", "width": 1}, {"from": "Valve V-303", "relation": "MENTIONS_EQUIPMENT", "to": "OISD_105_REGULATORY_EXCERPT.txt", "width": 1}, {"from": "Heat Exchanger E-104", "relation": "MENTIONS_EQUIPMENT", "to": "HEAT_EXCHANGER_E104_LOG.pdf", "width": 1}, {"from": "Heat Exchanger E-104", "relation": "MENTIONS_EQUIPMENT", "to": "INSPECTION_REPORT_C202.pdf", "width": 1}, {"from": "Heat Exchanger E-104", "relation": "MENTIONS_EQUIPMENT", "to": "SOP_CONFINED_SPACE_ENTRY.pdf", "width": 1}, {"from": "Heat Exchanger E-104", "relation": "MENTIONS_EQUIPMENT", "to": "OISD_105_REGULATORY_EXCERPT.txt", "width": 1}, {"from": "R. Sharma", "relation": "AUTHOR_OR_INSPECTOR", "to": "SAMPLE_PID_DIAGRAM.png", "width": 1}, {"from": "R. Sharma", "relation": "AUTHOR_OR_INSPECTOR", "to": "SCANNED_FIELD_INSPECTION_P101.png", "width": 1}, {"from": "Ananya Das", "relation": "AUTHOR_OR_INSPECTOR", "to": "VALVE_V303_MAINTENANCE_CHECKLIST.pdf", "width": 1}, {"from": "Vikram Singh", "relation": "AUTHOR_OR_INSPECTOR", "to": "HEAT_EXCHANGER_E104_LOG.pdf", "width": 1}, {"from": "Amit Patel", "relation": "AUTHOR_OR_INSPECTOR", "to": "MAINTENANCE_LOG_P101.pdf", "width": 1}, {"from": "Suresh Verma", "relation": "AUTHOR_OR_INSPECTOR", "to": "INSPECTION_REPORT_C202.pdf", "width": 1}, {"from": "Suresh Verma", "relation": "AUTHOR_OR_INSPECTOR", "to": "MAINTENANCE_LOG_P101.pdf", "width": 1}, {"from": "Suresh Verma", "relation": "AUTHOR_OR_INSPECTOR", "to": "SOP_CONFINED_SPACE_ENTRY.pdf", "width": 1}, {"from": "Rajesh Kumar", "relation": "AUTHOR_OR_INSPECTOR", "to": "INSPECTION_REPORT_C202.pdf", "width": 1}, {"from": "Rajesh Kumar", "relation": "AUTHOR_OR_INSPECTOR", "to": "SOP_CONFINED_SPACE_ENTRY.pdf", "width": 1}, {"from": "Priya Sharma", "relation": "AUTHOR_OR_INSPECTOR", "to": "HEAT_EXCHANGER_E104_LOG.pdf", "width": 1}, {"from": "Priya Sharma", "relation": "AUTHOR_OR_INSPECTOR", "to": "MAINTENANCE_LOG_P101.pdf", "width": 1}, {"from": "Priya Sharma", "relation": "AUTHOR_OR_INSPECTOR", "to": "SAMPLE_PID_DIAGRAM.png", "width": 1}, {"from": "Priya Sharma", "relation": "AUTHOR_OR_INSPECTOR", "to": "SCANNED_FIELD_INSPECTION_P101.png", "width": 1}, {"from": "Form SAF-01", "relation": "REFERENCES_STANDARD", "to": "SOP_CONFINED_SPACE_ENTRY.pdf", "width": 1}, {"from": "Form SAF-01", "relation": "REFERENCES_STANDARD", "to": "OISD_105_REGULATORY_EXCERPT.txt", "width": 1}, {"from": "Burgmann M7N", "relation": "CONTAINS_PART", "to": "MAINTENANCE_LOG_P101.pdf", "width": 1}, {"from": "Burgmann M7N", "relation": "CONTAINS_PART", "to": "OISD_105_REGULATORY_EXCERPT.txt", "width": 1}, {"from": "ISO VG 68", "relation": "CONTAINS_PART", "to": "SAMPLE_PID_DIAGRAM.png", "width": 1}, {"from": "ISO VG 68", "relation": "CONTAINS_PART", "to": "SCANNED_FIELD_INSPECTION_P101.png", "width": 1}, {"from": "HEAT_EXCHANGER_E104_LOG.pdf", "relation": "REFERENCES_STANDARD", "to": "ASME Sec VIII", "width": 1}, {"from": "HEAT_EXCHANGER_E104_LOG.pdf", "relation": "REFERENCES_STANDARD", "to": "HEX-LOG-2026-302", "width": 1}, {"from": "HEAT_EXCHANGER_E104_LOG.pdf", "relation": "CONTAINS_PART", "to": "Titanium Tubes", "width": 1}, {"from": "INSPECTION_REPORT_C202.pdf", "relation": "REFERENCES_STANDARD", "to": "NDT-REP-2026-114", "width": 1}, {"from": "INSPECTION_REPORT_C202.pdf", "relation": "CONTAINS_PART", "to": "Crankcase", "width": 1}, {"from": "MAINTENANCE_LOG_P101.pdf", "relation": "REFERENCES_STANDARD", "to": "ISO 10816", "width": 1}, {"from": "MAINTENANCE_LOG_P101.pdf", "relation": "REFERENCES_STANDARD", "to": "LOG-MAINT-2026-089", "width": 1}, {"from": "MAINTENANCE_LOG_P101.pdf", "relation": "CONTAINS_PART", "to": "SKF 6314", "width": 1}, {"from": "MAINTENANCE_LOG_P101.pdf", "relation": "CONTAINS_PART", "to": "Impeller", "width": 1}, {"from": "SOP_CONFINED_SPACE_ENTRY.pdf", "relation": "REFERENCES_STANDARD", "to": "SOP-SAF-042", "width": 1}, {"from": "VALVE_V303_MAINTENANCE_CHECKLIST.pdf", "relation": "REFERENCES_STANDARD", "to": "ESD-TEST-2026-04", "width": 1}, {"from": "OISD_105_REGULATORY_EXCERPT.txt", "relation": "AUTHOR_OR_INSPECTOR", "to": "Operational Staff", "width": 1}, {"from": "OISD_105_REGULATORY_EXCERPT.txt", "relation": "REFERENCES_STANDARD", "to": "REG-OISD-105-2026", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

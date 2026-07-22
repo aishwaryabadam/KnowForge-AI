@@ -1,0 +1,13 @@
+Log_ID,Date,Equipment_Tag,Category,Description,Technician,Status
+LOG-1001,2026-01-02,Pump P-101,Routine,Lube oil top-up and gland packing inspection. Temperature normal.,Amit Patel,Completed
+LOG-1002,2026-01-05,Compressor C-202,Inspection,Suction filter differential pressure check. Cleaned filter element.,Suresh Verma,Completed
+LOG-1003,2026-01-10,Vessel V-401,Safety Permit,Confined space entry permit Form SAF-01 issued for vessel cleaning.,Rajesh Kumar,Closed
+LOG-1004,2026-01-12,Pump P-101,Overhaul,Replaced mechanical seal Burgmann M7N and SKF bearings.,Amit Patel,Completed
+LOG-1005,2026-01-15,Valve V-303,Calibration,Limit switch position feedback check on DCS. Stroke time verified.,Ananya Das,Completed
+LOG-1006,2026-01-20,Heat Exchanger E-104,Inspection,Shell side temperature differential recorded at 35C.,Vikram Singh,Completed
+LOG-1007,2026-01-22,Compressor C-202,NDT Diagnostic,Lube oil sample copper content elevated (42 ppm). Follow-up required.,Suresh Verma,Action Required
+LOG-1008,2026-01-28,Pump P-101,Vibration,Vibration check post-alignment: 1.2 mm/s RMS (Compliant).,Priya Sharma,Completed
+LOG-1009,2026-02-02,Vessel V-401,Inspection,Internal wall thickness ultrasonic inspection. No pitting detected.,Suresh Verma,Completed
+LOG-1010,2026-02-05,Valve V-303,ESD Testing,Full stroke testing. Solenoid SOV-303 coil resistance 145 Ohms.,Ananya Das,Completed
+LOG-1011,2026-02-10,Heat Exchanger E-104,Turnaround,12 tubes plugged following Eddy Current Testing. Hydro-test passed.,Vikram Singh,Completed
+LOG-1012,2026-02-15,Pump P-101,Field Inspection,Field notes: Slight oil weeping at drive end bearing. Refilled ISO VG 68 oil.,R. Sharma,Monitored

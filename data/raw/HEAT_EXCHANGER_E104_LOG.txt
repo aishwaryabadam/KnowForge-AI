@@ -1,0 +1,15 @@
+SHELL & TUBE HEAT EXCHANGER OVERHAUL & TUBE PLUGGING REPORT
+Doc Ref: HEX-LOG-2026-302 | Plant Section: Pre-Heater Train
+Equipment Tag: Heat Exchanger E-104
+Service: Crude Pre-heater / Process Condensate
+Date: 10-Feb-2026 | Turnaround Supervisor: Vikram Singh
+
+SCOPE OF WORK:
+1. Bundle Extraction & High-Pressure Jetting: Shell cover removed. Tube bundle extracted and cleaned using 1000 bar hydro-jetting. Heavy hydrocarbon scaling removed.
+2. Eddy Current Testing (ECT): NDT inspection performed on 450 titanium tubes. Identified 12 tubes with localized wall thinning exceeding 45% nominal thickness.
+3. Tube Plugging: 12 compromised tubes plugged using brass tapered plugs according to ASME Sec VIII Div 1 standards. Total plugged tubes now stand at 3.2% (Allowable limit: 10%).
+4. Shell & Tube Side Hydro-Test: Shell side hydro-tested at 18 bar, tube side at 25 bar for 4 hours. No pressure drop recorded.
+
+Connected Lines: Inflow line from Pump P-101, vent bypass through Valve V-303.
+Supervisor: Vikram Singh
+Sign-off: Lead Engineer Priya Sharma

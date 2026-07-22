@@ -1,0 +1,17 @@
+QUARTERLY VIBRATION & NDT HEALTH REPORT
+Doc Ref: NDT-REP-2026-114 | Section: Gas Compression Unit
+Equipment Tag: Compressor C-202 (Reciprocating Process Gas Compressor)
+Inspection Date: 22-Jan-2026 | Inspector: NDT Lead Suresh Verma
+
+OBSERVATIONS & DIAGNOSTICS:
+1. Vibration Analysis: FFT Spectrum analysis shows 2X RPM harmonic peak on Cylinder 2. Indicates potential piston rod alignment drift or crosshead clearance wear.
+2. Lube Oil Analysis: Oil sample taken from crankcase sump. Lab spectrographic analysis reveals Copper concentration at 42 ppm (Threshold: 30 ppm), indicating wear on wrist pin bushings.
+3. Intercooler Differential Pressure: Measured at 0.85 bar (Design limit: 0.6 bar), indicating fouling on gas-side tubes connected to Heat Exchanger E-104.
+
+RECOMMENDATIONS & CORRECTIVE ACTIONS:
+- Schedule emergency lube oil drain, flush, and filter replacement within 14 days.
+- Inspect wrist pin bushings during upcoming shutdown.
+- Cross-reference with maintenance log of Valve V-303 and Heat Exchanger E-104 intercooler bypass.
+
+Inspector: Suresh Verma
+Approved by: Plant Asset Manager Rajesh Kumar
